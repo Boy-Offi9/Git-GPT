@@ -12,7 +12,9 @@
     "db:generate": "drizzle-kit generate",
     "db:migrate": "drizzle-kit migrate",
     "db:push": "drizzle-kit push",
-    "crawler:worker": "tsx --tsconfig tsconfig.json scripts/crawler-worker.ts"
+    "crawler:worker": "tsx --tsconfig tsconfig.json scripts/crawler-worker.ts",
+    "prestart": "drizzle-kit migrate",
+    "deploy": "npm ci && npm run db:migrate && npm run build && npm run start"
   },
   "dependencies": {
     "@base-ui/react": "^1.7.0",
